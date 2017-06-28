@@ -46,8 +46,10 @@ The logic works as follows:
 
 ### Reading the 6-Button Controller ###
 
-1. Loop through each state (0-7)
-  a. If the state is even, output LOW to the select pin. If it's odd, output HIGH.
+1. Loop through each state (0-7).
+2. If the state is even, output LOW to the select pin. If it's odd, output HIGH.
+3. Read the six input pins according to the table (LOW = the button is being pressed).
+4. After the loop, wait at least 1.5ms (16.6 ms is better) so that the controller can reset.
 
 ## Resources ##
 
