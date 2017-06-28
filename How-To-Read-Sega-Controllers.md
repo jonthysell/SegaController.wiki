@@ -34,16 +34,20 @@ The standard 3-button is a simple, passive device that is easy to read. It has 8
 
 The 6-button controller is more complicated to read, as it has to both report new buttons (X, Y, Z, and MODE) and yet still provide backwards compatibility with games expecting a 3-button controller. To report the extra buttons (and notify the host that the connected controller is in fact a 6-button controller), the controller maintains eight different states and it's up to the host to know how to read the input pins properly.
 
-The rules are as follows:
+The logic works as follows:
 * The controller's state is maintained by a counter with 8 values (0-7).
-* Every time the select pin changes from HIGH to LOW or from LOW to HIGH, the counter increments.
+* When the select pin changes (HIGH to LOW or LOW to HIGH) the counter increments.
 * If more than 1.5 ms elapses with no change in the select pin, then the counter resets to 0.
-* Most games run at 60 frames per second, reading the controller once per frame, or every 16.6 ms, giving time for the controller to reset.
-* The first 4 states (0-3) report buttons like a 3-button controller, so most games don't even know there's something different connected.
+* Most games run at 60 frames per second and read the controller only once per frame. Reading just once every 16.6 ms gives more than enough time for the counter to reset to 0 for the next frame.
+* The first 4 states (0-3) report buttons like a 3-button controller. Games programmed to read a 3-button controller once per frame still work as expected.
+* The 5th state (4) reports that the controller is in fact a 6-button controller.
+* The 6th state (5) reports the buttons X, Y, Z and MODE.
+* The last two states (6-7) can be ignored for official controllers.
 
 ### Reading the 6-Button Controller ###
 
-
+1. Loop through each state (0-7)
+  a. If the state is even, output LOW to the select pin. If it's odd, output HIGH.
 
 ## Resources ##
 
