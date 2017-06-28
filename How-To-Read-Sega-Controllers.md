@@ -30,7 +30,7 @@ The standard 3-button is a simple, passive device that is easy to read. It has 8
 |       LOW      |   Up  |  Down |   *   |   *   |   A   | Start |
 |      HIGH      |   Up  |  Down |  Left | Right |   B   |   C   |
 
-*: These pins are always set LOW and can be used to detect the presence of a controller.
+*: These pins are set LOW and therefore can be used to detect the presence of a controller.
 
 ## The 6-Button Controller ##
 
@@ -64,15 +64,15 @@ The logic works as follows:
 |   6   |       LOW      |       |       |       |       |       |       |
 |   7   |      HIGH      |       |       |       |       |       |       |
 
-*: These pins are always set LOW and can be used to detect the presence of a controller.
+*: These pins are set LOW and therefore can be used to detect the presence of a controller.
 
 **: These pins are set LOW to indicate that a 6-button controller is connected.
 
 ### The Mode Button ###
 
-There are very few games that use the Mode button, but why? While games can technically read the Mode button like any other, it's not its primary purpose. As mentioned above, most games designed for 3-button controllers can still use a 6-button controller due to the fact that they only read the controller once per game frame, giving the controller time to reset its state.
+There are very few games that use the Mode button, but why? While games can technically read the Mode button like any other, it's not its primary purpose. As mentioned above, most games designed for 3-button controllers can still use a 6-button controller due to the fact that they only read the controller once per game frame, giving the controller time to reset its state back to 0.
 
-However some games, like Ms. Pac-Man, do in fact read the controller multiple times per frame. When this happens the controller state passes 3, and the game misinterprets the values on the input pins. This causes erratic behavior and makes the game unplayable.
+However some games, like Ms. Pac-Man, do read the controller multiple times per frame. When this happens the controller state passes 3, and the game misinterprets the values on the input pins. This causes erratic behavior and makes the game unplayable.
 
 The true purpose of the Mode button is to enable compatibility for games like Ms. Pac-Man. If you hold down the Mode button while connecting the controller (ie. connecting power), the chip inside will switch to a compatibility mode and behave exactly like a 3-button controller. The controller will stay in this mode until it is disconnected (ie. disconnecting power).
 
