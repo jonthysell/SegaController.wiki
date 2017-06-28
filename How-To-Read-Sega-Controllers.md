@@ -51,6 +51,8 @@ The logic works as follows:
 3. Read the six input pins according to the table (LOW = the button is being pressed).
 4. After the loop, wait at least 1.5ms (16.6 ms is better) so that the controller can reset.
 
+### The MODE Button ###
+
 ## Resources ##
 
 * [Charles Rosenberg’s Sega Six Button Controller Hardware Info](http://www.cs.cmu.edu/~chuck/infopg/segasix.txt)
