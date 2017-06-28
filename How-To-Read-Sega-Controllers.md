@@ -26,9 +26,11 @@ The standard 3-button is a simple, passive device that is easy to read. It has 8
 4. Read the six input pins according to the table (LOW = the button is being pressed).
 
 | Select (Pin 7) | Pin 1 | Pin 2 | Pin 3 | Pin 4 | Pin 6 | Pin 9 |
-|----------------|-------|-------|-------|-------|-------|-------|
-| LOW            | Up    | Down  |       |       | A     | Start |
-| HIGH           | Up    | Down  | Left  | Right | B     | C     |
+|:--------------:|:-----:|:-----:|:-----:|:-----:|:-----:|:-----:|
+|       LOW      |   Up  |  Down |   *   |   *   |   A   | Start |
+|      HIGH      |   Up  |  Down |  Left | Right |   B   |   C   |
+
+*: These pins are always set LOW and can be used to detect the presence of a controller.
 
 ## The 6-Button Controller ##
 
@@ -50,6 +52,20 @@ The logic works as follows:
 2. If the state is even, output LOW to the select pin. If it's odd, output HIGH.
 3. Read the six input pins according to the table (LOW = the button is being pressed).
 4. After the loop, wait at least 1.5ms (16.6 ms is better) so that the controller can reset.
+
+| State | Select (Pin 7) | Pin 1 | Pin 2 | Pin 3 | Pin 4 | Pin 6 | Pin 9 |
+|:-----:|:--------------:|:-----:|:-----:|:-----:|:-----:|:-----:|:-----:|
+|   0   |       LOW      |       |       |       |       |       |       |
+|   1   |      HIGH      |       |       |       |       |       |       |
+|   2   |       LOW      |   Up  |  Down |   *   |   *   |   A   | Start |
+|   3   |      HIGH      |   Up  |  Down |  Left | Right |   B   |   C   |
+|   4   |       LOW      |   **  |   **  |       |       |       |       |
+|   5   |      HIGH      |   Z   |   Y   |   X   |  Mode |       |       |
+|   6   |       LOW      |       |       |       |       |       |       |
+|   7   |      HIGH      |       |       |       |       |       |       |
+
+*: These pins are always set LOW and can be used to detect the presence of a controller.
+**: These pins are set LOW to indicate that a 6-button controller is connected.
 
 ### The MODE Button ###
 
