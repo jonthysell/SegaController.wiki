@@ -40,7 +40,7 @@ The logic works as follows:
 * The controller's state is maintained by a counter with 8 values (0-7).
 * When the select pin changes (HIGH to LOW or LOW to HIGH) the counter increments.
 * If more than 1.5 ms elapses with no change in the select pin, then the counter resets to 0.
-* Most games run at 60 frames per second and read the controller only once per frame. Reading just once every 16.6 ms gives more than enough time for the counter to reset to 0 for the next frame.
+* Most games run at 60 frames per second and read the controller only once per frame. Reading just once every 16.6 ms gives enough time for the counter to reset to 0 before the next frame.
 * The first 4 states (0-3) report buttons like a 3-button controller. Games programmed to read a 3-button controller once per frame still work as expected.
 * The 5th state (4) reports that the controller is in fact a 6-button controller.
 * The 6th state (5) reports the buttons X, Y, Z and MODE.
