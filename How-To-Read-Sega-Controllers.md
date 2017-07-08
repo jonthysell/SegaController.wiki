@@ -27,10 +27,10 @@ The standard 3-button is a simple, passive device that is easy to read. It has 8
 
 | Select (Pin 7) | Pin 1 | Pin 2 | Pin 3 | Pin 4 | Pin 6 | Pin 9 |
 |:--------------:|:-----:|:-----:|:-----:|:-----:|:-----:|:-----:|
-|       LOW      |   Up  |  Down |   *   |   *   |   A   | Start |
+|       LOW      |       |       |   *   |   *   |   A   | Start |
 |      HIGH      |   Up  |  Down |  Left | Right |   B   |   C   |
 
-*: These pins are set LOW and therefore can be used to detect the presence of a controller.
+*: These pins are set LOW and together can be used to detect the presence of a controller.
 
 ## The 6-Button Controller ##
 
@@ -57,16 +57,16 @@ The logic works as follows:
 |:-----:|:--------------:|:-----:|:-----:|:-----:|:-----:|:-----:|:-----:|
 |   0   |       LOW      |       |       |       |       |       |       |
 |   1   |      HIGH      |       |       |       |       |       |       |
-|   2   |       LOW      |   Up  |  Down |   *   |   *   |   A   | Start |
+|   2   |       LOW      |       |       |   *   |   *   |   A   | Start |
 |   3   |      HIGH      |   Up  |  Down |  Left | Right |   B   |   C   |
 |   4   |       LOW      |   **  |   **  |       |       |       |       |
 |   5   |      HIGH      |   Z   |   Y   |   X   |  Mode |       |       |
 |   6   |       LOW      |       |       |       |       |       |       |
 |   7   |      HIGH      |       |       |       |       |       |       |
 
-*: These pins are set LOW and therefore can be used to detect the presence of a controller.
+*: These pins are set LOW and together can be used to detect the presence of a controller.
 
-**: These pins are set LOW to indicate that a 6-button controller is connected.
+**: These pins are set LOW and together indicate that a 6-button controller is connected.
 
 ### The Mode Button ###
 
