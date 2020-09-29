@@ -6,8 +6,7 @@ Sega Genesis (Mega Drive) controllers use a standard DB9 serial port.
 
 The controller pins are as follows, looking face on to the (female) DB9 plug:
 
-    5 4 3 2 1
-     9 8 7 6
+<img src="https://connector.pinouts.ru/diagram/dsub9f.gif" alt="DB9 Pin Diagram">
 
 1. Input pin, set by the controller.
 2. Input pin, set by the controller.
